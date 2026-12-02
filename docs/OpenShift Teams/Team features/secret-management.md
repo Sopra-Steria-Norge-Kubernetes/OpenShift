@@ -58,3 +58,7 @@ The table below provides detailed descriptions of each variable available in the
 | `cluster_secret_stores[].client_id`         | Azure App Registration Client ID, encrypted using SealedSecrets                | `AgAlMkJ1FkdAaFFebrbwMsadZTdlz3BgP2dtsI3FZJmIl3McPD[...]`                                           | sealed string            | `""`              |
 | `cluster_secret_stores[].client_secret`     | Azure App Registration Client Secret, encrypted using SealedSecrets           | `AgB4MfXJu6oX4I3F+5JG1hSFHCnTtq9IdgdfhaL1Awsdfs0HbX[...]`                                           | sealed string            | `""`              |
 
+
+## Azure Key Vault with Workload Identity
+
+To connect to Azure Key Vault without storing a client secret in the cluster, use workload identity federation. See [Accessing Azure Key Vault with Workload Identity Federation](../../About%20Container-Platform-as-a-Service/Service%20Breakdown/Secret%20Management/External%20Secrets/azure-key-vault-workload-identity.md).

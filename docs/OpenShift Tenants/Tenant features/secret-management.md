@@ -175,3 +175,6 @@ The table below provides detailed descriptions of each variable available in the
 | `secrets.image_pull_secret.cluster_secret_store_ref`                  | Reference to the ClusterSecretStore used to access the value in Azure Key Vault                                 | `team-poseidon-gitops`                            | string       | `""`              |
 | `secrets.slack_webhook_url.webhook_url`                               | Name of the secret in Azure Key Vault that contains the Slack webhook URL                                       | `poseidon1-slack-url`                             | string       | `""`              |
 | `secrets.slack_webhook_url.cluster_secret_store_ref`                  | Reference to the ClusterSecretStore used to access the value in Azure Key Vault                                 | `team-poseidon-gitops`                            | string       | `""`              |
+## Azure Key Vault with Workload Identity
+
+To connect to Azure Key Vault without storing a client secret in the cluster, use workload identity federation. See [Accessing Azure Key Vault with Workload Identity Federation](../../About%20Container-Platform-as-a-Service/Service%20Breakdown/Secret%20Management/External%20Secrets/azure-key-vault-workload-identity.md).
