@@ -4,6 +4,9 @@ hide:
 ---
 # Container Services by Sopra Steria
 
+!!! warning "Team and tenant files have changed format"
+    Definition files are now plain values files with `schemaVersion: 2`. The `values: |` wrapper and `teamname` are gone. See the [migration guide](Migration/values-file-migration.md).
+
 
 ## Getting Started with OpenShift -  Container Platform as a Service
 
