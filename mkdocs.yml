@@ -105,6 +105,8 @@ nav:
     - Image Pull Secret: OpenShift Tenants/Tenant features/image-pull-secret.md
     - Slack Alert Integration: OpenShift Tenants/Tenant features/slack-alert-integration.md
     - Team: OpenShift Tenants/Tenant features/team.md
+  - Migration:
+    - Plain values files: Migration/values-file-migration.md
   - Additional Documentation:
     - Container Registry:
       - Quay: Additional Documentation/Container Registry/Quay.md

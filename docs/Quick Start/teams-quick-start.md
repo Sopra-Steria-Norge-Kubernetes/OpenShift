@@ -68,49 +68,52 @@ Create your team configuration file in `team-definitions/wave-1/team-poseidon.ya
 
 ### Basic Team Configuration
 
+!!! warning "Team and tenant files have changed format"
+    The examples below use the new format: plain values with `schemaVersion: 2`. The old format with `values: |` takes the same parameters. See the [migration guide](../Migration/values-file-migration.md) if you have existing files or an older setup.
+
 === "Basic Team Configuration Template"
 
     ```yaml
-    teamname: team-poseidon
-    values: |
-      team:
-        name: <team name>
+    schemaVersion: 2
 
-      rbac:
-        secret_name: <Azure AD group sync secret name>
-        team_edit: <Azure AD group for team edit role>
-        team_view: <Azure AD group for team view role>
-      
-      secret_management:
-        external_secrets:
-          cluster_secret_store: 
-          - name: <cluster_secret_store_name>
-            tenant_id: <azure_tenant_id> 
-            keyvault_url: <keyvault_url> 
-            client_id: <encrypted_client_id>          # Encrypted with SealedSecret 
-            client_secret: <encrypted_client_secret>  # Encrypted with SealedSecret
+    team:
+      name: <team name>
+
+    rbac:
+      secret_name: <Azure AD group sync secret name>
+      team_edit: <Azure AD group for team edit role>
+      team_view: <Azure AD group for team view role>
+
+    secret_management:
+      external_secrets:
+        cluster_secret_stores:
+        - name: <cluster_secret_store_name>
+          tenant_id: <azure_tenant_id>
+          keyvault_url: <keyvault_url>
+          client_id: <encrypted_client_id>          # Encrypted with SealedSecret
+          client_secret: <encrypted_client_secret>  # Encrypted with SealedSecret
     ```
 === "Basic Team Example"
 
     ```yaml
-    teamname: team-poseidon  # Replace with your actual team name
-    values: |
-      team:
-        name: team-poseidon  # This will also be the team namespace name
+    schemaVersion: 2
 
-      rbac:
-        secret_name: team-poseidon-group-sync-secret  # Secret configured in Step 3
-        team_edit: "AzureAD-Team-Poseidon-Developers"  # Replace with your write group
-        team_view: "AzureAD-Team-Poseidon-Viewers"     # Replace with your read group
-      
-      secret_management:
-        external_secrets:
-          cluster_secret_stores: 
-          - name: team-poseidon-secrets
-            tenant_id: 12345678-1234-1234-1234-123456789012
-            keyvault_url: https://team-poseidon-kv.vault.azure.net/
-            client_id: ~XxYvTgHjKlMnPqRsT12345GUYGKc353abc435
-            client_secret: ~ZxYvTgHjKlMnPqRsT1234567890abcdef          
+    team:
+      name: team-poseidon  # This will also be the team namespace name
+
+    rbac:
+      secret_name: team-poseidon-group-sync-secret  # Secret configured in Step 3
+      team_edit: "AzureAD-Team-Poseidon-Developers"  # Replace with your write group
+      team_view: "AzureAD-Team-Poseidon-Viewers"     # Replace with your read group
+
+    secret_management:
+      external_secrets:
+        cluster_secret_stores:
+        - name: team-poseidon-secrets
+          tenant_id: 12345678-1234-1234-1234-123456789012
+          keyvault_url: https://team-poseidon-kv.vault.azure.net/
+          client_id: ~XxYvTgHjKlMnPqRsT12345GUYGKc353abc435
+          client_secret: ~ZxYvTgHjKlMnPqRsT1234567890abcdef
     ```
 
 ### GitOps Authentication Options
@@ -190,72 +193,72 @@ Choose the authentication method that matches your Git provider:
 === "Configuration Template"
 
     ```yaml
-    teamname: team-poseidon
-    values: |
-      team:
-        name: <team name>
+    schemaVersion: 2
 
-      rbac:
-        secret_name: <Azure AD group sync secret name>
-        team_edit: <Azure AD group for team edit role>
-        team_view: <Azure AD group for team view role>
-      
-      secret_management:
+    team:
+      name: <team name>
+
+    rbac:
+      secret_name: <Azure AD group sync secret name>
+      team_edit: <Azure AD group for team edit role>
+      team_view: <Azure AD group for team view role>
+
+    secret_management:
+      external_secrets:
+        cluster_secret_stores:
+        - name: <cluster_secret_store_name>
+          tenant_id: <azure_tenant_id>
+          keyvault_url: <keyvault_url>
+          client_id: <encrypted_client_id>          # Encrypted with SealedSecret
+          client_secret: <encrypted_client_secret>  # Encrypted with SealedSecret
+
+    gitops:
+      argocd:
+        enable_auto_defined_apps: true
+        team_repo_url: <your repo url to team repository>
+        path: <path in repository>
+      authentication:
         external_secrets:
-          cluster_secret_store: 
-          - name: <cluster_secret_store_name>
-            tenant_id: <azure_tenant_id> 
-            keyvault_url: <keyvault_url> 
-            client_id: <encrypted_client_id>          # Encrypted with SealedSecret 
-            client_secret: <encrypted_client_secret>  # Encrypted with SealedSecret
-
-      gitops:
-        argocd:
-          enable_auto_defined_apps: true
-          team_repo_url: <your repo url to team repository>
-          path: <path in repository>
-        authentication:
-          external_secrets:
-            secretstore: <refrence to your ClusterSecretStore>
-            pat:
-            - repo_url: <repository url for authentication>
-              username: <name of Azure Keyvault Secret>
-              password: <name of Azure Keyvault Secret>
+          secretstore: <refrence to your ClusterSecretStore>
+          pat:
+          - repo_url: <repository url for authentication>
+            username: <name of Azure Keyvault Secret>
+            password: <name of Azure Keyvault Secret>
     ```
 === "Example"
 
     ```yaml
-    teamname: team-poseidon
-    values: |
-      team:
-        name: team-poseidon
+    schemaVersion: 2
 
-      rbac:
-        secret_name: team-poseidon-group-sync-secret
-        team_edit: "AzureAD-Team-Poseidon-Developers"
-        team_view: "AzureAD-Team-Poseidon-Viewers"
-      
-      secret_management:
+    team:
+      name: team-poseidon
+
+    rbac:
+      secret_name: team-poseidon-group-sync-secret
+      team_edit: "AzureAD-Team-Poseidon-Developers"
+      team_view: "AzureAD-Team-Poseidon-Viewers"
+
+    secret_management:
+      external_secrets:
+        cluster_secret_stores:
+        - name: team-poseidon-secrets
+          tenant_id: 12345678-1234-1234-1234-123456789012
+          keyvault_url: https://team-poseidon-kv.vault.azure.net/
+          client_id: ~XxYvTgHjKlMnPqRsT12345GUYGKc353abc435
+          client_secret: ~ZxYvTgHjKlMnPqRsT1234567890abcdef
+
+    gitops:
+      argocd:
+        enable_auto_defined_apps: true
+        team_repo_url: https://dev.azure.com/yourorg/poseidon-team/_git/openshift-config
+        path: "applications"
+      authentication:
         external_secrets:
-          cluster_secret_stores: 
-          - name: team-poseidon-secrets
-            tenant_id: 12345678-1234-1234-1234-123456789012
-            keyvault_url: https://team-poseidon-kv.vault.azure.net/
-            client_id: ~XxYvTgHjKlMnPqRsT12345GUYGKc353abc435
-            client_secret: ~ZxYvTgHjKlMnPqRsT1234567890abcdef
-
-      gitops:
-        argocd:
-          enable_auto_defined_apps: true
-          team_repo_url: https://dev.azure.com/yourorg/poseidon-team/_git/openshift-config
-          path: "applications"
-        authentication:
-          external_secrets:
-            secretstore: team-poseidon-secrets
-            pat:
-            - repo_url: https://dev.azure.com/yourorg/poseidon-team/_git/team-config
-              username: poseidon-team
-              password: poseidon-team-pat-token
+          secretstore: team-poseidon-secrets
+          pat:
+          - repo_url: https://dev.azure.com/yourorg/poseidon-team/_git/team-config
+            username: poseidon-team
+            password: poseidon-team-pat-token
     ```
 
 More configuration options can be found in under the **OpenShift Teams Features** folder.
@@ -306,69 +309,71 @@ Create your tenant configuration file in `application-definitions/wave-1/poseido
 === "Web Application Tenant"
 
     ```yaml
+    schemaVersion: 2
+
     appname: poseidon-web-app
-    values: |
-      team:
-        team_name: "team-poseidon"  # Must match your team name from Step 2
+    team:
+      team_name: "team-poseidon"  # Must match your team name from Step 2
 
-      namespace:
-        name: poseidon-web-app
-        description: "This tenant handles the Poseidon team's web application"
-        displayName: "Poseidon Web Application"
-        
-        requests:
-          enable: true
-          memory: 2Gi
-          cpu: 1
-      
-      environments:
-        - name: dev # Creates namespace: poseidon-web-app-dev
-          externalURLs:
-            - https://api.external-service.com
-            - https://database.yourorg.com
-        - name: test # Creates namespace: poseidon-web-app-test
-          externalURLs:
-            - https://api.external-service.com
-            - https://database.yourorg.com
+    namespace:
+      name: poseidon-web-app
+      description: "This tenant handles the Poseidon team's web application"
+      displayName: "Poseidon Web Application"
 
-      argocd:
-        main_git_repository:
-          repourl: https://github.com/yourorg/poseidon-app-deployments
-          basepath: applicationsets
+      requests:
+        enable: true
+        memory: 2Gi
+        cpu: 1
+
+    environments:
+      - name: dev # Creates namespace: poseidon-web-app-dev
+        externalURLs:
+          - https://api.external-service.com
+          - https://database.yourorg.com
+      - name: test # Creates namespace: poseidon-web-app-test
+        externalURLs:
+          - https://api.external-service.com
+          - https://database.yourorg.com
+
+    argocd:
+      main_git_repository:
+        repourl: https://github.com/yourorg/poseidon-app-deployments
+        basepath: applicationsets
     ```
 
 === "Backend Application Tenant"
 
     ```yaml
+    schemaVersion: 2
+
     appname: poseidon-backend-app
-    values: |
-      team:
-        team_name: "team-poseidon"
+    team:
+      team_name: "team-poseidon"
 
-      namespace:
-        name: poseidon-backend-app
-        description: "This tenant handles the Poseidon team's backend API services"
-        displayName: "Poseidon Backend API"
-        
-        requests:
-          enable: true
-          memory: 1Gi
-          cpu: 0.5
-      
-      environments:
-        - name: dev # Creates: poseidon-backend-app-dev
-          externalURLs:
-            - https://database.yourorg.com
-            - https://auth-service.yourorg.com
-        - name: test # Creates: poseidon-backend-app-test
-          externalURLs:
-            - https://database.yourorg.com
-            - https://auth-service.yourorg.com
+    namespace:
+      name: poseidon-backend-app
+      description: "This tenant handles the Poseidon team's backend API services"
+      displayName: "Poseidon Backend API"
 
-      argocd:
-        main_git_repository:
-          repourl: https://github.com/yourorg/poseidon-backend-deployments
-          basepath: applicationsets
+      requests:
+        enable: true
+        memory: 1Gi
+        cpu: 0.5
+
+    environments:
+      - name: dev # Creates: poseidon-backend-app-dev
+        externalURLs:
+          - https://database.yourorg.com
+          - https://auth-service.yourorg.com
+      - name: test # Creates: poseidon-backend-app-test
+        externalURLs:
+          - https://database.yourorg.com
+          - https://auth-service.yourorg.com
+
+    argocd:
+      main_git_repository:
+        repourl: https://github.com/yourorg/poseidon-backend-deployments
+        basepath: applicationsets
     ```
 
 !!! info "Multiple Applications"

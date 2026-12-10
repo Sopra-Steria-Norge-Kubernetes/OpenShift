@@ -45,9 +45,10 @@ The team name chosen in team definitions value yaml is used in the tenant defini
 
 ```yaml
 resource_management:
-  requests:
-    cpu: "200m"
-    memory: "500Mi"
+  quota:
+    requests:
+      cpu: <CPU requests quota>
+      memory: <Memory requests quota>
   storage:
     enable_custom_storageclass: false
 ```
@@ -55,10 +56,12 @@ resource_management:
 Resource managment is used to set the cpu and memory request quotas for the team namespace.
 
 ```yaml
-rbac:  
-  team_admin: <AD Group for team admin>
+rbac:
+  secret_name: <Name of the Azure AD group sync secret>
+  team_edit: <AD Group with edit access to the team namespace>
+  team_view: <AD Group with view access to the team namespace>
 ```
-rbac is used to give one specific group in openshift admin access over the team namespace. 
+rbac is used to give AD groups access to the team namespace. See [RBAC](Team features/rbac.md) for all options.
 
 ```yaml
 observability:

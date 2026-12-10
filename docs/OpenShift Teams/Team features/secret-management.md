@@ -13,7 +13,7 @@ To create a `ClusterSecretStore` using the team chart, configure the following p
     ```yaml
     secret_management:
       external_secrets:
-        cluster_secret_store: 
+        cluster_secret_stores:
         - name: <cluster_secret_store_name>
           tenant_id: <azure_tenant_id> 
           keyvault_url: <keyvault_url> 

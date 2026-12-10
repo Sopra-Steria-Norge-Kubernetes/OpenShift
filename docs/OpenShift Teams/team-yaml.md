@@ -14,15 +14,18 @@ team:
   name: <Name of team>
   description: <Description of team>
 
-resource_management: <Defualt resources allowed in the team namespaces for running Grafana, External Secret and GitOps>
-  requests:
-    cpu: <Default value is set to 200m>
-    memory: <Default value is set to "500Mi">
+resource_management: <Resources allowed in the team namespace for running Grafana, External Secrets and GitOps>
+  quota:
+    requests:
+      cpu: <CPU requests quota for the team namespace>
+      memory: <Memory requests quota for the team namespace>
   storage:
     enable_custom_storageclass: false 
 
-rbac:  
-  team_admin: <AD Group for team admin>
+rbac:
+  secret_name: <Name of the Azure AD group sync secret>
+  team_edit: <AD Group with edit access to the team namespace>
+  team_view: <AD Group with view access to the team namespace>
 
 observability:
   grafana_instance: <Enable grafana instance in team namespace (true/false). default false>  

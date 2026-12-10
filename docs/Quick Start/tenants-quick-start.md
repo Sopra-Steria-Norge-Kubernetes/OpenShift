@@ -48,126 +48,131 @@ Create your tenant configuration file in `application-definitions/wave-1/poseido
 
 ### Tenant Examples
 
+!!! warning "Team and tenant files have changed format"
+    The examples below use the new format: plain values with `schemaVersion: 2`. The old format with `values: |` takes the same parameters. See the [migration guide](../Migration/values-file-migration.md) if you have existing files or an older setup.
+
 === "Basic Tenant Template"
 
     ```yaml
+    schemaVersion: 2
+
     appname: <tenant name>
-    values: |
-      namespace:
-        name: <tenant name>
-        description: <tenant description>
-        displayName: <tenant display name>        
-        requests:
-          enable: true
-          memory: 1Gi
-          cpu: 1
-        
-      monitoring:
-        storageAlertsEnabled: false
-      environments:
-        - name: <environment name>
-          externalURLs:
-            - <url>
-            - <url>
-        - name: <environment name>
-          externalURLs:
-            - <url>
-            - <url>
+    namespace:
+      name: <tenant name>
+      description: <tenant description>
+      displayName: <tenant display name>
+      requests:
+        enable: true
+        memory: 1Gi
+        cpu: 1
 
-      rbac:
-        secret_name: <Azure AD group sync secret name> # This might allready have been defined globally.
-        ad_group_write_access: <Azure AD group for write access>
-        ad_group_read_access: <Azure AD group for read access>
+    monitoring:
+      storageAlertsEnabled: false
+    environments:
+      - name: <environment name>
+        externalURLs:
+          - <url>
+          - <url>
+      - name: <environment name>
+        externalURLs:
+          - <url>
+          - <url>
 
-      argocd:
-        main_git_repository:
-          repourl: <repository url>
-          basepath: <path in repository>
+    rbac:
+      secret_name: <Azure AD group sync secret name> # This might allready have been defined globally.
+      ad_group_write_access: <Azure AD group for write access>
+      ad_group_read_access: <Azure AD group for read access>
 
-      gitops:
-        authentication:
-          external_secrets:
-            secretstore: <refrence to your ClusterSecretStore>
-            github_app:
-            - repo_url: <repository url for authentication>
-              id: <GitHub App ID>
-              installation_id: <GitHub App Installation ID>
-              private_key: <name of Azure Keyvault Secret>
-            helm_registry:
-            - registry_url: <registry url for authentication>
-              username: <name of Azure Keyvault Secret>
-              password: <name of Azure Keyvault Secret>
+    argocd:
+      main_git_repository:
+        repourl: <repository url>
+        basepath: <path in repository>
 
-      secret_management:
+    gitops:
+      authentication:
         external_secrets:
-          cluster_secret_store: 
-          - name: <cluster_secret_store_name>
-            environment: <namespace> 
-            tenant_id: <azure_tenant_id> 
-            keyvault_url: <keyvault_url> 
-            client_id: <encrypted_client_id>          # Encrypted with SealedSecret 
-            client_secret: <encrypted_client_secret>  # Encrypted with SealedSecret
+          secretstore: <refrence to your ClusterSecretStore>
+          github_app:
+          - repo_url: <repository url for authentication>
+            id: <GitHub App ID>
+            installation_id: <GitHub App Installation ID>
+            private_key: <name of Azure Keyvault Secret>
+          helm_registry:
+          - registry_url: <registry url for authentication>
+            username: <name of Azure Keyvault Secret>
+            password: <name of Azure Keyvault Secret>
+
+    secret_management:
+      external_secrets:
+        cluster_secret_stores:
+        - name: <cluster_secret_store_name>
+          environment: <namespace>
+          tenant_id: <azure_tenant_id>
+          keyvault_url: <keyvault_url>
+          client_id: <encrypted_client_id>          # Encrypted with SealedSecret
+          client_secret: <encrypted_client_secret>  # Encrypted with SealedSecret
     ```
 
 === "Basic Tenant Example"
 
     ```yaml
+    schemaVersion: 2
+
     appname: zeus
-    values: |
-      namespace:
-        name: zeus
-        description: "zeus"
-        displayName: "zeus"        
-        requests:
-          enable: true
-          memory: 1Gi
-          cpu: 1
-        
-      monitoring:
-        storageAlertsEnabled: false
-      environments:
-        - name: dev
-          externalURLs:
-            - testurl.com
-            - login.microsoftonline.com
-        - name: test
-          externalURLs:
-            - woop.com
-            - hello.net
+    namespace:
+      name: zeus
+      description: "zeus"
+      displayName: "zeus"
+      requests:
+        enable: true
+        memory: 1Gi
+        cpu: 1
 
-      rbac:
-        secret_name: "zeus-groupsync-secret" # This might allready have been defined globally.
-        ad_group_write_access: "EXAMPLE_OpenShift_Zeus_Write"
-        ad_group_read_access: "EXAMPLE_OpenShift_Zeus_Read"
+    monitoring:
+      storageAlertsEnabled: false
+    environments:
+      - name: dev
+        externalURLs:
+          - testurl.com
+          - login.microsoftonline.com
+      - name: test
+        externalURLs:
+          - woop.com
+          - hello.net
 
-      argocd:
-        main_git_repository:
-          repourl: "https://git.example.com/example-org/zeus-deployments.git"
-          basepath: applicationsets
+    rbac:
+      secret_name: "zeus-groupsync-secret" # This might allready have been defined globally.
+      ad_group_write_access: "EXAMPLE_OpenShift_Zeus_Write"
+      ad_group_read_access: "EXAMPLE_OpenShift_Zeus_Read"
 
-      gitops:
-        authentication:
-          external_secrets:
-            secretstore: zeus-secrets
-            github_app:
-            - repo_url: "https://git.example.com/example-org/zeus-deployments"
-              id: "123456"
-              installation_id: "987654321"
-              private_key: "github-app-zeus-private-key"
-            helm_registry:
-            - registry_url: "registry.example.com"
-              username: "svc-zeus-gitops"
-              password: "kv-zeus-acr-token"
+    argocd:
+      main_git_repository:
+        repourl: "https://git.example.com/example-org/zeus-deployments.git"
+        basepath: applicationsets
 
-      secret_management:
+    gitops:
+      authentication:
         external_secrets:
-          cluster_secret_stores:
-          - name: zeus-secrets
-            environment: dev
-            tenant_id: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
-            keyvault_url: "https://kv-zeus.invalid.vault.azure.net/"
-            client_id: "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
-            client_secret: ~ZxYvTgHjKlMnPqRsT1234567890abcdef           # Replace with your client secret name in Key Vault
+          secretstore: zeus-secrets
+          github_app:
+          - repo_url: "https://git.example.com/example-org/zeus-deployments"
+            id: "123456"
+            installation_id: "987654321"
+            private_key: "github-app-zeus-private-key"
+          helm_registry:
+          - registry_url: "registry.example.com"
+            username: "svc-zeus-gitops"
+            password: "kv-zeus-acr-token"
+
+    secret_management:
+      external_secrets:
+        cluster_secret_stores:
+        - name: zeus-secrets
+          environment: dev
+          tenant_id: "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+          keyvault_url: "https://kv-zeus.invalid.vault.azure.net/"
+          client_id: "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"
+          client_secret: ~ZxYvTgHjKlMnPqRsT1234567890abcdef           # Replace with your client secret name in Key Vault
     ```
 
 More configuration options can be found in under the **OpenShift Tenants Features** folder.

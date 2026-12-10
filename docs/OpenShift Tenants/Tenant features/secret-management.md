@@ -34,7 +34,7 @@ A `ClusterSecretStore` defines a connection to an Azure Key Vault and enables sh
     ```yaml
     secret_management:
       external_secrets:
-        cluster_secret_store: 
+        cluster_secret_stores:
         - name: <cluster_secret_store_name>
           environment: <namespace> 
           tenant_id: <azure_tenant_id> 
