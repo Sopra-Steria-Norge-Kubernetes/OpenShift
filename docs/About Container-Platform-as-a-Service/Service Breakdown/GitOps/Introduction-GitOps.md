@@ -27,7 +27,7 @@ Key benefits:
 ## GitOps Workflow with OpenShift Tenants
 To setup GitOps for you OpenShift Tenant follow the [Getting Started guide](gitops-setup.md#getting-started). Below is a short summary of the steps to push changes to OpenShift cluster:
 
-1. Define tenant with desired GitOps method → submit to OCP Admin ([Tenant Quick Start](..//../../Quick%20Start/tenants-quick-start.md))
+1. Define tenant with desired GitOps method → submit to OCP Admin ([Tenant Quick Start](../../../Quick%20Start/tenants-quick-start.md))
 2. Choose `user-defined` and/or `auto-defined` application creation methods ([GitOps Setup](gitops-setup.md#gitops-methods))
 3. Define Kubernetes resources in tenant's main Git repository ([Getting Started](gitops-setup.md#getting-started))
 4. Argo CD syncs resources from repository to cluster
